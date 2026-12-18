@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root,
+html[data-hk-theme="void"] {
+  --hk-primary: #FF8E2A;
+  --hk-on-primary: #301400;
+  --hk-secondary: #BBC7DB;
+  --hk-tertiary: #A7C9F5;
+  --hk-surface: #121316;
+  --hk-surface-lowest: #0D0E11;
+  --hk-surface-low: #1A1C1E;
+  --hk-surface-container: #1E2022;
+  --hk-surface-high: #282A2D;
+  --hk-on-surface: #E2E2E6;
+  --hk-on-surface-variant: #C3C6CF;
+  --hk-outline: #8D9199;
+  --hk-outline-variant: #43474E;
+  --hk-error: #FFB4AB;
+  --hk-success: #8FD4A4;
+}
+
+html[data-hk-theme="lifeblood"] {
+  --hk-primary: #4CC9F0;
+  --hk-on-primary: #03212B;
+  --hk-secondary: #9CC8E0;
+  --hk-tertiary: #A7C9F5;
+  --hk-surface: #09131D;
+  --hk-surface-lowest: #060D15;
+  --hk-surface-low: #112233;
+  --hk-surface-container: #162B40;
+  --hk-surface-high: #1D3752;
+  --hk-on-surface: #D8F3FF;
+  --hk-on-surface-variant: #9CC8E0;
+  --hk-outline: #7FB0CC;
+  --hk-outline-variant: #2D6A9F;
+  --hk-error: #FFB4AB;
+  --hk-success: #8FD4A4;
+}
+
+html[data-hk-theme="grimm"] {
+  --hk-primary: #E63946;
+  --hk-on-primary: #2D0408;
+  --hk-secondary: #D1A7AE;
+  --hk-tertiary: #F2B5BC;
+  --hk-surface: #160B0E;
+  --hk-surface-lowest: #0F0709;
+  --hk-surface-low: #241217;
+  --hk-surface-container: #2E171E;
+  --hk-surface-high: #3A1D26;
+  --hk-on-surface: #F5DCE0;
+  --hk-on-surface-variant: #D1A7AE;
+  --hk-outline: #B0858D;
+  --hk-outline-variant: #6E222E;
+  --hk-error: #FFB4AB;
+  --hk-success: #8FD4A4;
+}
+
+html[data-hk-theme="godhome"] {
+  --hk-primary: #E9C46A;
+  --hk-on-primary: #2E2304;
+  --hk-secondary: #CEC5AA;
+  --hk-tertiary: #F2DE9B;
+  --hk-surface: #16140C;
+  --hk-surface-lowest: #0F0D08;
+  --hk-surface-low: #232014;
+  --hk-surface-container: #2C2819;
+  --hk-surface-high: #373220;
+  --hk-on-surface: #F4EFE0;
+  --hk-on-surface-variant: #CEC5AA;
+  --hk-outline: #AFA588;
+  --hk-outline-variant: #6B5B32;
+  --hk-error: #FFB4AB;
+  --hk-success: #8FD4A4;
+}
+
+@theme inline {
+  --color-primary: var(--hk-primary);
+  --color-on-primary: var(--hk-on-primary);
+  --color-secondary: var(--hk-secondary);
+  --color-tertiary: var(--hk-tertiary);
+  --color-surface: var(--hk-surface);
+  --color-surface-container-lowest: var(--hk-surface-lowest);
+  --color-surface-container-low: var(--hk-surface-low);
+  --color-surface-container: var(--hk-surface-container);
+  --color-surface-container-high: var(--hk-surface-high);
+  --color-on-surface: var(--hk-on-surface);
+  --color-on-surface-variant: var(--hk-on-surface-variant);
+  --color-outline: var(--hk-outline);
+  --color-outline-variant: var(--hk-outline-variant);
+  --color-error: var(--hk-error);
+  --color-success: var(--hk-success);
+  --color-theme-void: #FF8E2A;
+  --color-theme-lifeblood: #4CC9F0;
+  --color-theme-grimm: #E63946;
+  --color-theme-godhome: #E9C46A;
+
+  --font-display: "Cinzel", serif;
+  --font-headline: "Cinzel", serif;
+  --font-title: "EB Garamond", serif;
+  --font-body: "EB Garamond", serif;
+  --font-label: "Cinzel", serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 20px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+body {
+  position: relative;
+  background-color: var(--hk-surface);
+  color: var(--hk-on-surface);
+  font-family: "EB Garamond", serif;
+  overflow-x: hidden;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes hk-knight-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.hk-knight-float {
+  animation: hk-knight-float 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hk-knight-float {
+    animation: none;
+  }
+}

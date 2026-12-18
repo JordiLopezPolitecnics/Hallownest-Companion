@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Map — Hallownest Companion</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e421cc96b38ee76c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF8E2A',
+        'on-primary': '#301400',
+        'primary-container': '#4F2500',
+        'on-primary-container': '#FFDCC5',
+        'secondary': '#BBC7DB',
+        'on-secondary': '#253140',
+        'secondary-container': '#3C4858',
+        'on-secondary-container': '#D7E3F7',
+        'tertiary': '#A7C9F5',
+        'on-tertiary': '#063256',
+        'tertiary-container': '#25496E',
+        'on-tertiary-container': '#D1E4FF',
+        'surface': '#121316',
+        'surface-dim': '#0D0E11',
+        'surface-bright': '#38393C',
+        'surface-container-lowest': '#0D0E11',
+        'surface-container-low': '#1A1C1E',
+        'surface-container': '#1E2022',
+        'surface-container-high': '#282A2D',
+        'surface-container-highest': '#333538',
+        'on-surface': '#E2E2E6',
+        'on-surface-variant': '#C3C6CF',
+        'outline': '#8D9199',
+        'outline-variant': '#43474E',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'success': '#8FD4A4',
+        'on-success': '#0B381E',
+        'warning': '#F5C469',
+        'on-warning': '#3E2800',
+        'theme-void': '#FF8E2A',
+        'theme-lifeblood': '#4CC9F0',
+        'theme-grimm': '#E63946',
+        'theme-godhome': '#E9C46A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', 'sans-serif'],
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'title': ['"EB Garamond"', 'sans-serif'],
+        'body': ['"EB Garamond"', 'sans-serif'],
+        'label': ['"Cinzel"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { position: relative; }
+    body > * { position: relative; z-index: 1; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    html:not([data-hk-theme]) body::before,
+    html[data-hk-theme="void"] body::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23050608' stroke-linecap='round'%3E%3Cpath d='M-10 28 C25 10, 45 55, 82 34 C118 14, 140 50, 170 28' stroke-width='5'/%3E%3Cpath d='M22 17 L18 8 L28 15 M52 40 L56 50 L45 43 M96 26 L93 16 L103 24 M134 39 L139 49 L127 42' fill='%23050608' stroke-width='1.2'/%3E%3Cpath d='M-10 112 C20 135, 55 88, 92 115 C124 138, 145 96, 170 112' stroke-width='4.5'/%3E%3Cpath d='M16 122 L12 132 L23 124 M64 99 L61 89 L71 97 M110 123 L115 133 L103 125 M146 104 L144 94 L152 102' fill='%23050608' stroke-width='1.2'/%3E%3Cpath d='M40 -10 C22 28, 62 68, 38 110 C20 140, 48 155, 40 170' stroke-width='3.5' opacity='0.85'/%3E%3Cpath d='M32 34 L22 31 L30 41 M48 80 L58 77 L50 87 M31 132 L21 135 L33 139' fill='%23050608' stroke-width='1.1'/%3E%3Cpath d='M122 -10 C138 30, 102 72, 126 116 C142 142, 114 156, 122 170' stroke-width='3' opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 160px 160px;
+      opacity: 0.75;
+    }
+    html[data-hk-theme="lifeblood"] body::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cdefs%3E%3CradialGradient id='b' cx='35%25' cy='35%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23D8F3FF' stop-opacity='0.45'/%3E%3Cstop offset='45%25' stop-color='%234CC9F0' stop-opacity='0.22'/%3E%3Cstop offset='100%25' stop-color='%234CC9F0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='34' cy='42' r='16' fill='url(%23b)' stroke='%234CC9F0' stroke-opacity='0.22' stroke-width='1'/%3E%3Ccircle cx='126' cy='30' r='9' fill='url(%23b)' stroke='%234CC9F0' stroke-opacity='0.2' stroke-width='0.8'/%3E%3Ccircle cx='88' cy='96' r='20' fill='url(%23b)' stroke='%234CC9F0' stroke-opacity='0.18' stroke-width='1'/%3E%3Ccircle cx='152' cy='128' r='13' fill='url(%23b)' stroke='%234CC9F0' stroke-opacity='0.22' stroke-width='0.9'/%3E%3Ccircle cx='38' cy='144' r='10' fill='url(%23b)' stroke='%234CC9F0' stroke-opacity='0.2' stroke-width='0.8'/%3E%3Ccircle cx='72' cy='26' r='4' fill='%234CC9F0' fill-opacity='0.22'/%3E%3Ccircle cx='144' cy='76' r='5' fill='%234CC9F0' fill-opacity='0.18'/%3E%3Ccircle cx='22' cy='96' r='3.5' fill='%23D8F3FF' fill-opacity='0.2'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      opacity: 0.7;
+    }
+    html[data-hk-theme="grimm"] body::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140' viewBox='0 0 200 140'%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M12 24 Q38 18 68 23' stroke='%23E63946' stroke-width='1.8' stroke-opacity='0.35' fill='none'/%3E%3Ccircle cx='70' cy='23' r='1.8' fill='%23FF758F' fill-opacity='0.45'/%3E%3Cpath d='M104 48 Q132 54 166 47' stroke='%23E63946' stroke-width='1.5' stroke-opacity='0.3' fill='none'/%3E%3Ccircle cx='168' cy='47' r='1.5' fill='%23FFB3C1' fill-opacity='0.4'/%3E%3Cpath d='M28 84 Q58 90 92 83' stroke='%23E63946' stroke-width='2' stroke-opacity='0.32' fill='none'/%3E%3Ccircle cx='94' cy='83' r='2' fill='%23FF758F' fill-opacity='0.45'/%3E%3Cpath d='M118 112 Q148 106 184 113' stroke='%23E63946' stroke-width='1.4' stroke-opacity='0.28' fill='none'/%3E%3Ccircle cx='186' cy='113' r='1.5' fill='%23FFB3C1' fill-opacity='0.38'/%3E%3Cpath d='M-8 118 Q10 115 26 119' stroke='%23E63946' stroke-width='1.4' stroke-opacity='0.26' fill='none'/%3E%3Ccircle cx='144' cy='20' r='1.2' fill='%23E63946' fill-opacity='0.35'/%3E%3Ccircle cx='54' cy='56' r='1.3' fill='%23FF758F' fill-opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 200px 140px;
+      opacity: 0.75;
+    }
+    html[data-hk-theme="godhome"] body::before {
+      background-image:
+        repeating-linear-gradient(
+          135deg,
+          rgba(233, 196, 106, 0.11) 0px,
+          rgba(233, 196, 106, 0.11) 14px,
+          transparent 14px,
+          transparent 44px,
+          rgba(244, 239, 224, 0.06) 44px,
+          rgba(244, 239, 224, 0.06) 52px,
+          transparent 52px,
+          transparent 96px
+        ),
+        radial-gradient(circle at 18% 12%, rgba(233, 196, 106, 0.14), transparent 55%);
+      opacity: 0.85;
+    }
+    html[data-hk-theme="lifeblood"] body, html[data-hk-theme="lifeblood"] .bg-surface { background-color: #09131D !important; }
+    html[data-hk-theme="lifeblood"] .bg-surface-container-lowest { background-color: #060D15 !important; }
+    html[data-hk-theme="lifeblood"] .bg-surface-container-low { background-color: #112233 !important; }
+    html[data-hk-theme="lifeblood"] .bg-surface-container { background-color: #162B40 !important; }
+    html[data-hk-theme="lifeblood"] .border-outline-variant { border-color: #2D6A9F !important; }
+    html[data-hk-theme="lifeblood"] .text-on-surface { color: #D8F3FF !important; }
+    html[data-hk-theme="lifeblood"] .text-on-surface-variant { color: #9CC8E0 !important; }
+    html[data-hk-theme="lifeblood"] .text-primary, html[data-hk-theme="lifeblood"] .hk-accent-text, html[data-hk-theme="lifeblood"] .hover\:text-primary:hover { color: #4CC9F0 !important; }
+    html[data-hk-theme="lifeblood"] .bg-primary { background-color: #4CC9F0 !important; }
+    html[data-hk-theme="lifeblood"] .border-primary, html[data-hk-theme="lifeblood"] .hover\:border-primary:hover { border-color: #4CC9F0 !important; }
+    html[data-hk-theme="lifeblood"] .map-pin[data-type="location"] { fill: #4CC9F0 !important; }
+
+    html[data-hk-theme="grimm"] body, html[data-hk-theme="grimm"] .bg-surface { background-color: #160B0E !important; }
+    html[data-hk-theme="grimm"] .bg-surface-container-lowest { background-color: #0F0709 !important; }
+    html[data-hk-theme="grimm"] .bg-surface-container-low { background-color: #241217 !important; }
+    html[data-hk-theme="grimm"] .bg-surface-container { background-color: #2E171E !important; }
+    html[data-hk-theme="grimm"] .border-outline-variant { border-color: #6E222E !important; }
+    html[data-hk-theme="grimm"] .text-on-surface { color: #F5DCE0 !important; }
+    html[data-hk-theme="grimm"] .text-on-surface-variant { color: #D1A7AE !important; }
+    html[data-hk-theme="grimm"] .text-primary, html[data-hk-theme="grimm"] .hk-accent-text, html[data-hk-theme="grimm"] .hover\:text-primary:hover { color: #E63946 !important; }
+    html[data-hk-theme="grimm"] .bg-primary { background-color: #E63946 !important; }
+    html[data-hk-theme="grimm"] .border-primary, html[data-hk-theme="grimm"] .hover\:border-primary:hover { border-color: #E63946 !important; }
+    html[data-hk-theme="grimm"] .map-pin[data-type="location"] { fill: #E63946 !important; }
+
+    html[data-hk-theme="godhome"] body, html[data-hk-theme="godhome"] .bg-surface { background-color: #16140C !important; }
+    html[data-hk-theme="godhome"] .bg-surface-container-lowest { background-color: #0F0D08 !important; }
+    html[data-hk-theme="godhome"] .bg-surface-container-low { background-color: #232014 !important; }
+    html[data-hk-theme="godhome"] .bg-surface-container { background-color: #2C2819 !important; }
+    html[data-hk-theme="godhome"] .border-outline-variant { border-color: #6B5B32 !important; }
+    html[data-hk-theme="godhome"] .text-on-surface { color: #F4EFE0 !important; }
+    html[data-hk-theme="godhome"] .text-on-surface-variant { color: #CEC5AA !important; }
+    html[data-hk-theme="godhome"] .text-primary, html[data-hk-theme="godhome"] .hk-accent-text, html[data-hk-theme="godhome"] .hover\:text-primary:hover { color: #E9C46A !important; }
+    html[data-hk-theme="godhome"] .bg-primary { background-color: #E9C46A !important; }
+    html[data-hk-theme="godhome"] .border-primary, html[data-hk-theme="godhome"] .hover\:border-primary:hover { border-color: #E9C46A !important; }
+    html[data-hk-theme="godhome"] .map-pin[data-type="location"] { fill: #E9C46A !important; }
+    @keyframes hk-knight-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .hk-knight-float {
+      animation: hk-knight-float 3.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="relative min-h-screen max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+    <!-- Ornate 4-Corner Hallownest Frame Flourishes -->
+    <svg class="pointer-events-none fixed top-2 left-2 w-8 h-8 text-on-surface-variant opacity-55 z-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M4 34V12C4 6.5 6.5 4 12 4H34" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+      <path d="M9 22C9 13 13 9 22 9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path>
+      <circle cx="7" cy="7" r="1.4" fill="currentColor"></circle>
+    </svg>
+    <svg class="pointer-events-none fixed top-2 right-2 w-8 h-8 text-on-surface-variant opacity-55 z-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M36 34V12C36 6.5 33.5 4 28 4H6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+      <path d="M31 22C31 13 27 9 18 9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path>
+      <circle cx="33" cy="7" r="1.4" fill="currentColor"></circle>
+    </svg>
+    <svg class="pointer-events-none fixed bottom-2 left-2 w-8 h-8 text-on-surface-variant opacity-55 z-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M4 6V28C4 33.5 6.5 36 12 36H34" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+      <path d="M9 18C9 27 13 31 22 31" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path>
+      <circle cx="7" cy="33" r="1.4" fill="currentColor"></circle>
+    </svg>
+    <svg class="pointer-events-none fixed bottom-2 right-2 w-8 h-8 text-on-surface-variant opacity-55 z-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M36 6V28C36 33.5 33.5 36 28 36H6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+      <path d="M31 18C31 27 27 31 18 31" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path>
+      <circle cx="33" cy="33" r="1.4" fill="currentColor"></circle>
+    </svg>
+
+    <!-- Ornate Top Header -->
+    <header class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <a href="../main-menu/MainMenu.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Main Menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-md">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Game Map</h1>
+        <span class="font-label text-label-sm text-outline tabular-nums" data-design-text-token="label-sm">8 Pins</span>
+      </div>
+      <svg class="w-full h-5 text-on-surface-variant opacity-85" viewBox="0 0 320 20" fill="none" aria-hidden="true">
+        <path d="M10 10C62 10 104 3 146 10M310 10C258 10 216 3 174 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
+        <path d="M84 10C102 14 120 14 136 10M236 10C218 14 200 14 184 10" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.65"></path>
+        <path d="M160 4L166 10L160 16L154 10Z" stroke="currentColor" stroke-width="1.3"></path>
+        <circle cx="122" cy="7" r="1.3" fill="currentColor"></circle>
+        <circle cx="198" cy="7" r="1.3" fill="currentColor"></circle>
+      </svg>
+    </header>
+
+    <!-- Marker Category Filter Tabs -->
+    <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+      <div role="tablist" aria-label="Map marker filters" class="flex items-center gap-gutter-sm border-b border-outline-variant">
+        <button role="tab" data-filter="all" aria-selected="true" class="map-filter px-gutter-md py-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">All</span>
+        </button>
+        <button role="tab" data-filter="location" aria-selected="false" class="map-filter px-gutter-md py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Locations</span>
+        </button>
+        <button role="tab" data-filter="boss" aria-selected="false" class="map-filter px-gutter-md py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Bosses</span>
+        </button>
+        <button role="tab" data-filter="shop" aria-selected="false" class="map-filter px-gutter-md py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Shops</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive Hallownest Map Stage -->
+    <main class="flex flex-col gap-gutter-lg flex-1">
+      <div class="relative w-full rounded-md bg-surface-container-lowest border border-outline-variant overflow-hidden p-gutter-md">
+        <span class="pointer-events-none absolute top-1.5 left-1.5 w-2.5 h-2.5 border-t border-l border-on-surface-variant opacity-55" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute top-1.5 right-1.5 w-2.5 h-2.5 border-t border-r border-on-surface-variant opacity-55" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute bottom-1.5 left-1.5 w-2.5 h-2.5 border-b border-l border-on-surface-variant opacity-55" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute bottom-1.5 right-1.5 w-2.5 h-2.5 border-b border-r border-on-surface-variant opacity-55" aria-hidden="true"></span>
+        <svg viewBox="0 0 340 300" class="w-full h-auto block" role="img" aria-label="Interactive map of Hallownest">
+          <!-- Minimalist Region Silhouettes & Connections -->
+          <g stroke="#43474E" stroke-width="1.2" fill="#1A1C1E">
+            <!-- Dirtmouth -->
+            <rect x="115" y="18" width="110" height="32" rx="6"></rect>
+            <!-- Forgotten Crossroads -->
+            <rect x="105" y="64" width="130" height="46" rx="6"></rect>
+            <!-- Greenpath -->
+            <rect x="20" y="68" width="72" height="58" rx="6"></rect>
+            <!-- Fungal Wastes -->
+            <rect x="70" y="126" width="90" height="56" rx="6"></rect>
+            <!-- City of Tears -->
+            <rect x="176" y="122" width="115" height="62" rx="6"></rect>
+            <!-- Deepnest -->
+            <rect x="18" y="196" width="96" height="54" rx="6"></rect>
+            <!-- Ancient Basin -->
+            <rect x="132" y="200" width="92" height="44" rx="6"></rect>
+            <!-- Kingdom's Edge -->
+            <rect x="240" y="196" width="82" height="54" rx="6"></rect>
+          </g>
+
+          <!-- Subtle Transit Lines -->
+          <g stroke="#8D9199" stroke-width="1" stroke-dasharray="3 3" opacity="0.5">
+            <line x1="170" y1="50" x2="170" y2="64"></line>
+            <line x1="105" y1="92" x2="92" y2="92"></line>
+            <line x1="140" y1="110" x2="140" y2="126"></line>
+            <line x1="160" y1="152" x2="176" y2="152"></line>
+            <line x1="114" y1="222" x2="132" y2="222"></line>
+            <line x1="224" y1="222" x2="240" y2="222"></line>
+          </g>
+
+          <!-- Region Labels -->
+          <g fill="#8D9199" font-family="Cinzel, serif" font-size="7.5" font-weight="600">
+            <text x="170" y="37" text-anchor="middle">DIRTMOUTH</text>
+            <text x="170" y="90" text-anchor="middle">CROSSROADS</text>
+            <text x="56" y="100" text-anchor="middle">GREENPATH</text>
+            <text x="115" y="158" text-anchor="middle">FUNGAL</text>
+            <text x="233" y="156" text-anchor="middle">CITY OF TEARS</text>
+            <text x="66" y="226" text-anchor="middle">DEEPNEST</text>
+            <text x="178" y="225" text-anchor="middle">BASIN</text>
+            <text x="281" y="226" text-anchor="middle">EDGE</text>
+          </g>
+
+          <!-- Interactive Markers -->
+          <g id="map-markers">
+            <!-- Shop: Sly's Shop (Dirtmouth) -->
+            <circle class="map-pin cursor-pointer" data-type="shop" data-title="Sly’s Shop" data-region="Dirtmouth" data-note="Sells Lumafly Lantern, Gathering Swarm, and Mask Shards." cx="142" cy="34" r="6" fill="#A7C9F5" stroke="#121316" stroke-width="1.5"></circle>
+            <!-- Location: Stag Station (Crossroads) -->
+            <circle class="map-pin cursor-pointer" data-type="location" data-title="Crossroads Stag" data-region="Forgotten Crossroads" data-note="Central Stagway hub connecting Hallownest’s upper regions." cx="206" cy="82" r="6" fill="#FF8E2A" stroke="#121316" stroke-width="1.5"></circle>
+            <!-- Boss: Hornet Protector (Greenpath) -->
+            <circle class="map-pin cursor-pointer" data-type="boss" data-title="Hornet Protector" data-region="Greenpath" data-note="Defeat to unlock the Mothwing Cloak dash ability." cx="44" cy="84" r="6" fill="#FFB4AB" stroke="#121316" stroke-width="1.5"></circle>
+            <!-- Boss: Mantis Lords (Fungal Wastes) -->
+            <circle class="map-pin cursor-pointer" data-type="boss" data-title="Mantis Lords" data-region="Fungal Wastes" data-note="Grants access to Deepnest and earns the Mantis tribe’s respect." cx="106" cy="142" r="6" fill="#FFB4AB" stroke="#121316" stroke-width="1.5"></circle>
+            <!-- Shop: Relic Seeker Lemm (City of Tears) -->
+            <circle class="map-pin cursor-pointer" data-type="shop" data-title="Relic Seeker Lemm" data-region="City of Tears" data-note="Buys Wanderer’s Journals, Hallownest Seals, and King’s Idols." cx="202" cy="142" r="6" fill="#A7C9F5" stroke="#121316" stroke-width="1.5"></circle>
+            <!-- Boss: Soul Master (City of Tears) -->
+            <circle class="map-pin cursor-pointer" data-type="boss" data-title="Soul Master" data-region="City of Tears" data-note="Defeat in Soul Sanctum to claim Desolate Dive." cx="256" cy="140" r="6" fill="#FFB4AB" stroke="#121316" stroke-width="1.5"></circle>
+            <!-- Location: White Palace Entrance (Ancient Basin) -->
+            <circle class="map-pin cursor-pointer" data-type="location" data-title="Palace Grounds" data-region="Ancient Basin" data-note="Use Awakened Dream Nail on the Kingsmould corpse." cx="178" cy="212" r="6" fill="#FF8E2A" stroke="#121316" stroke-width="1.5"></circle>
+            <!-- Boss: Hornet Sentinel (Kingdom's Edge) -->
+            <circle class="map-pin cursor-pointer" data-type="boss" data-title="Hornet Sentinel" data-region="Kingdom’s Edge" data-note="Guards the King’s Brand needed to open the Abyss." cx="282" cy="210" r="6" fill="#FFB4AB" stroke="#121316" stroke-width="1.5"></circle>
+          </g>
+        </svg>
+
+        <!-- Minimal Legend -->
+        <div class="flex items-center justify-between pt-gutter-md mt-gutter-sm border-t border-outline-variant">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Location</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-error inline-block" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Boss</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-tertiary inline-block" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Shop</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Marker Detail Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="pin-title" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hornet Protector</h2>
+          <span id="pin-region" class="font-label text-label-sm text-primary uppercase hk-accent-text" data-design-text-token="label-sm">Greenpath</span>
+        </header>
+        <p id="pin-note" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Defeat to unlock the Mothwing Cloak dash ability.
+        </p>
+      </article>
+    </main>
+
+    <!-- Knight Companion Chat -->
+    <section aria-label="Ask the Knight" class="mt-auto pt-gutter-sm">
+      <div class="relative flex flex-col gap-gutter-sm">
+        <div class="relative flex items-end pt-gutter-xl">
+          <div class="relative z-10 w-24 h-24 -mr-10 shrink-0 pointer-events-none hk-knight-float">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeDE8KyRceWsKSJW2GAI3_gT1QExtq7v8n2Hhc2k_Oq2DZtSLuw9pxLlmC-vMwseqnZYsw_WnhCX7hU0mn2Mn0hJvxWuuw8e3ytPTqeo5MYfqczQv5Zrx-V_aCMzaH64Kg3uTQHi0-pPLacxYCqWDkeS-hq1qWdwQLIqDoer7L5-jOsHqPqOzSaY-16zrcW4D_NwK6PI45k4Rabijhfqj0YPc8IQoRe0KaqY_HZeVlUd-NwA8_OWRxRWZgZIzlhz-a" alt="The Knight" class="w-full h-full object-contain block" data-stitch-original-src="bef552a204ce034d===../../images/knight_head_transparent.png">
+          </div>
+          <form class="hk-knight-form relative z-0 flex-1 flex items-center gap-gutter-xs min-w-0 pl-12 pr-gutter-sm py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant">
+            <input type="text" aria-label="Ask the Knight where to find something" placeholder="Ask the Knight..." class="hk-knight-input flex-1 min-w-0 rounded bg-transparent border-0 px-gutter-xs py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="submit" aria-label="Ask the Knight" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline-variant text-primary transition-colors duration-state-change hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0 hk-accent-text hk-accent-border">
+              <span class="material-symbols-outlined text-title-md">send</span>
+            </button>
+          </form>
+        </div>
+        <div class="hk-knight-reply hidden p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <p class="hk-knight-answer font-body text-body-md text-on-surface-variant flex-1"></p>
+          <a href="#" class="hk-knight-link font-label text-label-sm text-primary uppercase shrink-0 hk-accent-text">Open</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      function applyHkTheme(theme) {
+        document.documentElement.setAttribute('data-hk-theme', theme || 'void');
+      }
+      function syncHkTheme() {
+        try {
+          applyHkTheme(localStorage.getItem('hk_theme') || 'void');
+        } catch (e) {}
+      }
+      syncHkTheme();
+      window.addEventListener('storage', function (e) {
+        if (e.key === 'hk_theme') applyHkTheme(e.newValue || 'void');
+      });
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          var ch = new BroadcastChannel('hk_theme_channel');
+          ch.addEventListener('message', function (e) {
+            if (e.data && e.data.theme) applyHkTheme(e.data.theme);
+          });
+        }
+      } catch (e) {}
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'hk-theme-change' && e.data.theme) {
+          applyHkTheme(e.data.theme);
+        }
+      });
+      window.addEventListener('pageshow', syncHkTheme);
+
+      var pinTitle = document.getElementById('pin-title');
+      var pinRegion = document.getElementById('pin-region');
+      var pinNote = document.getElementById('pin-note');
+      var pins = document.querySelectorAll('.map-pin');
+      var filters = document.querySelectorAll('.map-filter');
+
+      pins.forEach(function (pin) {
+        pin.addEventListener('click', function () {
+          pinTitle.textContent = pin.getAttribute('data-title');
+          pinRegion.textContent = pin.getAttribute('data-region');
+          pinNote.textContent = pin.getAttribute('data-note');
+        });
+      });
+
+      filters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          filters.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('text-primary', active);
+            b.classList.toggle('border-transparent', !active);
+            b.classList.toggle('text-on-surface-variant', !active);
+          });
+          pins.forEach(function (pin) {
+            var match = filter === 'all' || pin.getAttribute('data-type') === filter;
+            pin.style.display = match ? '' : 'none';
+          });
+        });
+      });
+
+      var routes = [
+        { keys: ['dung defender', 'ogrima', 'waterways', 'boss', 'hornet', 'soul master', 'mantis lords', 'sly', 'lemm', 'shop', 'map', 'bench', 'stag', 'palace'], answer: 'Dung Defender guards the Royal Waterways below the City of Tears.', href: '../game-map/GameMap.html', label: 'Game Map' },
+        { keys: ['bestiary', 'crawlid', 'vengefly', 'moss knight', 'mantis warrior', 'creature', 'enemy', 'hunter'], answer: 'Creature sprites and Hunter notes are recorded in the Bestiary.', href: '../guide-bestiary/Bestiary.html', label: 'Bestiary' },
+        { keys: ['area', 'dirtmouth', 'crossroads', 'greenpath', 'fungal', 'city of tears', 'deepnest', 'kingdom', 'basin', 'region'], answer: 'Explore Hallownest’s regions and bench counts in Areas.', href: '../guide-areas/Areas.html', label: 'Areas' },
+        { keys: ['item', 'charm', 'compass', 'cloak', 'quick slash', 'dream nail', 'relic', 'nail'], answer: 'Charms, abilities, and relics are cataloged in Items.', href: '../guide-items/Items.html', label: 'Items' },
+        { keys: ['quest', 'flower', 'grimm', 'grub', 'quirrel', 'seer', 'npc', 'cornifer'], answer: 'Follow wanderer arcs and tasks in Quests.', href: '../guide-quests/Quests.html', label: 'Quests' },
+        { keys: ['progress', 'track', '112', 'percent', 'completion', 'check', 'void heart', 'strength', 'wings'], answer: 'Mark off your collected charms and bosses in Progress Tracker.', href: '../progress-tracker/ProgressTracker.html', label: 'Tracker' },
+        { keys: ['theme', 'void', 'lifeblood', 'godhome', 'setting', 'mute', 'color'], answer: 'Switch themes and companion preferences in Settings.', href: '../settings/Settings.html', label: 'Settings' }
+      ];
+
+      document.querySelectorAll('.hk-knight-form').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var box = form.closest('div').parentElement;
+          var input = form.querySelector('.hk-knight-input');
+          var reply = box.querySelector('.hk-knight-reply');
+          var answerEl = box.querySelector('.hk-knight-answer');
+          var linkEl = box.querySelector('.hk-knight-link');
+          var q = (input.value || '').trim().toLowerCase();
+          if (!q) return;
+          var match = routes.find(function (r) {
+            return r.keys.some(function (k) { return q.indexOf(k) !== -1; });
+          });
+          if (match) {
+            answerEl.textContent = match.answer;
+            linkEl.setAttribute('href', match.href);
+            linkEl.textContent = match.label + ' →';
+          } else {
+            answerEl.textContent = 'The Knight tilts its head. Try asking about Dung Defender, charms, areas, quests, or 112% progress.';
+            linkEl.setAttribute('href', '../guide/Guide.html');
+            linkEl.textContent = 'Guide →';
+          }
+          reply.classList.remove('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
